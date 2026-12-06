@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Instrumenten – lyssna och hitta</title>
+<meta name="description" content="Lyssna på instrument och musikens byggstenar: hög och låg ton, snabbt och långsamt, starkt och svagt.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="skolappar:kotten" content="top-left">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-06">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte"></div>
+    <h1>Instrumenten</h1>
+    <p class="ingress">Lyssna på ljudet och tryck på bilden som passar. Trumman, pianot, flöjten och många fler.</p>
+    <button id="spela" class="stor">Spela</button>
+
+    <details class="larare">
+      <summary>För dig som är vuxen</summary>
+      <p><strong>Musik åk 1–3.</strong> Appen tränar att känna igen instrument på klangen och att höra musikens byggstenar: hög och låg ton, snabb och långsam puls, starkt och svagt. Alla ljud görs i appen, inga filer hämtas utifrån.</p>
+      <p class="citat">”Olika musikinstrument. Hur de låter, vad de heter och hur de ser ut.”</p>
+      <p class="citat">”Puls, rytm, tempo, klang, tonhöjd och dynamik.”</p>
+      <p class="liten">Version 1 · uppdaterad 6 december 2026.</p>
+      <p class="liten">Läroplan för grundskolan, Lgr22, kursplan i musik. Frågorna läses upp med inspelad röst, så appen fungerar även för den som inte läser än. Röst: OmniVoice (se <span lang="en">ljud/ATTRIBUTION.txt</span>). Instrumentljuden är gjorda med WebAudio i webbläsaren och är förenklade.</p>
+    </details>
+  </div>
+</div>
+
+<main id="spel" hidden>
+  <header>
+    <button id="nivaKnapp" class="chip" aria-label="Byt nivå">Nivå 1</button>
+    <span class="chip" aria-label="Antal stjärnor"><span class="stjarna">★</span> <span id="stjarnTal">0</span></span>
+    <button id="ljudknapp" class="chip ikon" aria-label="Stäng av ljudet">🔊</button>
+  </header>
+
+  <div id="fragaRad">
+    <h2 id="fraga">Lyssna!</h2>
+    <button id="horIgen" class="hor-igen" aria-label="Hör ljudet igen">🔊</button>
+  </div>
+
+  <div id="kortRad" role="group" aria-label="Svarsbilder"></div>
+
+  <div id="fbRad">
+    <div id="kotteRuta" aria-hidden="true"></div>
+    <p id="fbText" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<div id="ruta" hidden>
+  <div id="rutaKotte" aria-hidden="true"></div>
+  <h2>Klart!</h2>
+  <p id="rutaText"></p>
+  <button id="spelaIgen" class="stor">Spela igen</button>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
