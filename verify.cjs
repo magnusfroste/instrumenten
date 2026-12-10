@@ -109,7 +109,9 @@ ok('lang=sv', /<html lang="sv">/.test(html));
 ok('viewport-fit=cover', /viewport-fit=cover/.test(html));
 ok('titel', /<title>Instrumenten/.test(html));
 ok('kotten i hörnet deklarerad', /skolappar:kotten/.test(html));
-const externa = [...html.matchAll(/https?:\/\/[^"']+/g)].map((m) => m[0]);
+/* canonical, og:url och delningsbild (appens egen adress och katalogens bild) och länken till katalogsidan är metadata och länkar, inget som laddas */
+const DELNING = /(href|content)="https:\/\/(instrumenten|www)\.skolappar\.org\/[^"]*"/g;
+const externa = [...html.replace(DELNING, '').matchAll(/https?:\/\/[^"']+/g)].map((m) => m[0]);
 ok('bara kotten.js är extern', externa.every((u) => u.startsWith('https://www.skolappar.org/kotten.js')), externa.join(' '));
 ok('hör igen-knappen finns', /id="horIgen"/.test(html) && /hor-igen/.test(read('styles.css')));
 ok('ljudknapp finns', /id="ljudknapp"/.test(html));
