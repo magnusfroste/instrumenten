@@ -410,8 +410,10 @@
   }
 
   /* ---------- en uppgift ---------- */
+  let varv = 0; /* räknas upp för varje ny uppgift, så att en gammal klocka inte går vidare */
   function visa() {
     const t = S.uppg;
+    varv += 1;
     S.forsok = 0;
     S.fas = 'fraga';
     $('#fraga').textContent = t.fraga;
@@ -449,7 +451,11 @@
     setKotte('firar', S.uppg.rattText);
     uppdateraHud();
     speak(S.uppg.rattText);
-    timer = setTimeout(nasta, 2600);
+    /* vidare först när rösten har läst klart (minst 2,6 s) */
+    const mitt = varv;
+    timer = setTimeout(function () {
+      window.__rostNar(function () { if (S.fas === 'klar' && varv === mitt) nasta(); });
+    }, 2600);
   }
 
   function fel() {
